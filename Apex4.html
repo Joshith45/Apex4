@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome to My Portfolio</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #eaf4f9; /* background */
+      color: #333;
+    }
+    header {
+      background: #006699; /* header background */
+      color: white;
+      padding: 1rem;
+      text-align: center;
+    }
+    header nav a {
+      margin: 0 10px;
+      color: #fff;
+      text-decoration: none;
+    }
+    .dashboard {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 10px 20px;
+      background: #006699;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .hidden { display: none; }
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+    .product {
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    main { padding: 20px; }
+    input, button, select {
+      padding: 8px;
+      margin: 5px;
+    }
+    a { color: #006699; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Welcome to My Portfolio</h1>
+    <nav>
+      <a href="#" onclick="showSection('dashboard')">Dashboard</a>
+      <a href="#" onclick="showSection('portfolio')">Portfolio</a>
+      <a href="#" onclick="showSection('todo')">To-Do App</a>
+      <a href="#" onclick="showSection('products')">Products</a>
+    </nav>
+  </header>
+
+  <!-- Dashboard -->
+  <section id="dashboard" class="dashboard">
+    <div class="card">
+      <h2>Personal Portfolio</h2>
+      <p>Showcase skills and projects in a professional portfolio.</p>
+      <button class="btn" onclick="showSection('portfolio')">Open Project</button>
+    </div>
+    <div class="card">
+      <h2>To-Do / Notes App</h2>
+      <p>Create tasks and notes, saved with localStorage.</p>
+      <button class="btn" onclick="showSection('todo')">Open Project</button>
+    </div>
+    <div class="card">
+      <h2>Product Listing Page</h2>
+      <p>Filter and sort products dynamically.</p>
+      <button class="btn" onclick="showSection('products')">Open Project</button>
+    </div>
+  </section>
+
+  <!-- Portfolio -->
+<section id="portfolio" class="hidden">
+  <h2>My Portfolio</h2>
+
+  <h3>About Me</h3>
+  <p>I'm <b>Joshith Pavuluru</b>, studying 4th B.Tech CSE (AI&ML) at MBU.</p>
+
+  <h3>Projects</h3>
+  <p>Here are some of my recent projects:</p>
+  <ul>
+    <li>Cricket Live Scores</li>
+    <li>AI-Based Noise Cancellation and Speech Enhancement for Early Parkinson’s Disease Detection</li>
+  </ul>
+
+  <h3>Contact</h3>
+  <p>📧 Email: <a href="mailto:joshpavuluru45@gmail.com">joshpavuluru45@gmail.com</a></p>
+  <p>🔗 LinkedIn: <a href="https://www.linkedin.com/in/joshith-pavuluru-20aa0b351/" target="_blank">linkedin.com/in/joshith-pavuluru</a></p>
+</section>
+
+  <!-- To-Do App -->
+  <section id="todo" class="hidden">
+    <h2>To-Do / Notes App</h2>
+    <input type="text" id="taskInput" placeholder="Enter a task...">
+    <button onclick="addTask()">Add Task</button>
+    <ul id="taskList"></ul>
+  </section>
+
+  <!-- Products -->
+  <section id="products" class="hidden">
+    <h2>Product Listing Page</h2>
+    <select id="categoryFilter" onchange="filterProducts()">
+      <option value="all">All Categories</option>
+      <option value="electronics">Electronics</option>
+      <option value="clothing">Clothing</option>
+      <option value="books">Books</option>
+      <option value="accessories">Accessories</option>
+      
+    </select>
+    <select id="sortOption" onchange="sortProducts()">
+      <option value="default">Sort By</option>
+      <option value="price">Price</option>
+      <option value="rating">Rating</option>
+    </select>
+    <section id="productList" class="products"></section>
+  </section>
+
+  <footer>
+    <p style="text-align:center;padding:10px;">© 2025 My Portfolio</p>
+  </footer>
+
+  <script>
+    // Navigation
+    function showSection(id) {
+      document.querySelectorAll("section").forEach(sec => sec.classList.add("hidden"));
+      document.getElementById(id).classList.remove("hidden");
+    }
+
+    // To-Do App
+    function loadTasks() {
+      const tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+      const list = document.getElementById("taskList");
+      if (list) {
+        list.innerHTML = "";
+        tasks.forEach((task, index) => {
+          const li = document.createElement("li");
+          li.textContent = task;
+          li.onclick = () => deleteTask(index);
+          list.appendChild(li);
+        });
+      }
+    }
+
+    function addTask() {
+      const input = document.getElementById("taskInput");
+      const task = input.value.trim();
+      if (task) {
+        const tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+        tasks.push(task);
+        localStorage.setItem("tasks", JSON.stringify(tasks));
+        input.value = "";
+        loadTasks();
+      }
+    }
+
+    function deleteTask(index) {
+      const tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+      tasks.splice(index, 1);
+      localStorage.setItem("tasks", JSON.stringify(tasks));
+      loadTasks();
+    }
+
+    // Product Listing
+    const products = [
+      { name: "Laptop", category: "electronics", price: 65000, rating: 4.5 },
+      { name: "Shirt", category: "clothing", price: 1200, rating: 4.0 },
+      { name: "Phone", category: "electronics", price: 35000, rating: 4.7 },
+      { name: "Jeans", category: "clothing", price: 2000, rating: 3.9 },
+      { name: "JavaScript Book", category: "books", price: 499, rating: 4.8 },
+      { name: "Watch Strap", category: "accessories", price: 1499, rating: 4.6 },
+      { name: "DS Book", category: "books", price: 899, rating: 4.7 },
+      { name: "Mac Charger", category: "accessories", price: 2499, rating: 4.8 },
+    ];
+
+    function displayProducts(items) {
+      const container = document.getElementById("productList");
+      if (container) {
+        container.innerHTML = "";
+        items.forEach(p => {
+          const div = document.createElement("div");
+          div.className = "product";
+          div.innerHTML = `<h3>${p.name}</h3>
+                           <p>Category: ${p.category}</p>
+                           <p>Price: ₹${p.price}</p>
+                           <p>Rating: ${p.rating}</p>`;
+          container.appendChild(div);
+        });
+      }
+    }
+
+    function filterProducts() {
+      const category = document.getElementById("categoryFilter").value;
+      let filtered = products;
+      if (category !== "all") {
+        filtered = products.filter(p => p.category === category);
+      }
+      displayProducts(filtered);
+    }
+
+    function sortProducts() {
+      const option = document.getElementById("sortOption").value;
+      let sorted = [...products];
+      if (option === "price") {
+        sorted.sort((a, b) => a.price - b.price);
+      } else if (option === "rating") {
+        sorted.sort((a, b) => b.rating - a.rating);
+      }
+      displayProducts(sorted);
+    }
+
+    // Init
+    window.onload = () => {
+      loadTasks();
+      displayProducts(products);
+    };
+  </script>
+</body>
+</html>
